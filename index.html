@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="zh-MY">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ong来了 🎴 马来西亚神料店</title>
+  <meta name="description" content="Ong来了 - 马来西亚顶级神料店。开运配套、祈福礼包、神明供品一站购齐！" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #FFD700;
+      --gold2: #FFA500;
+      --red: #C0392B;
+      --darkred: #7B0E0E;
+      --bg: #0D0500;
+      --card: #1A0A00;
+      --card2: #2A1200;
+      --glow: #FF6B00;
+      --white: #FFF8E7;
+      --green: #00FF88;
+      --purple: #9B59B6;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans SC', sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── STARFIELD BG ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Ccircle cx='50' cy='80' r='1' fill='%23FFD700' opacity='0.6'/%3E%3Ccircle cx='150' cy='30' r='1.5' fill='%23FFD700' opacity='0.4'/%3E%3Ccircle cx='300' cy='120' r='1' fill='%23FFA500' opacity='0.5'/%3E%3Ccircle cx='80' cy='200' r='1' fill='%23FFD700' opacity='0.3'/%3E%3Ccircle cx='350' cy='250' r='2' fill='%23FFD700' opacity='0.5'/%3E%3Ccircle cx='200' cy='300' r='1' fill='%23FFA500' opacity='0.4'/%3E%3Ccircle cx='120' cy='350' r='1.5' fill='%23FFD700' opacity='0.6'/%3E%3Ccircle cx='380' cy='50' r='1' fill='%23FFD700' opacity='0.3'/%3E%3Ccircle cx='220' cy='170' r='1' fill='%23FFA500' opacity='0.5'/%3E%3Ccircle cx='320' cy='380' r='1.5' fill='%23FFD700' opacity='0.4'/%3E%3C/svg%3E") repeat;
+      pointer-events: none;
+      z-index: 0;
+      animation: starMove 60s linear infinite;
+    }
+    @keyframes starMove { from { transform: translateY(0); } to { transform: translateY(-400px); } }
+
+    /* ── PARTICLES ── */
+    .particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .particle {
+      position: absolute;
+      font-size: 1.2rem;
+      animation: floatUp 8s linear infinite;
+      opacity: 0;
+    }
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(100vh) rotate(0deg); }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-100px) rotate(360deg); }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(13,5,0,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(255,215,0,0.3);
+      padding: 14px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 1.5rem; font-weight: 900; color: var(--gold);
+      text-shadow: 0 0 20px var(--gold2);
+      letter-spacing: 2px;
+    }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #1A0A00; font-weight: 900; padding: 10px 24px;
+      border-radius: 30px; text-decoration: none;
+      font-size: 0.95rem; transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(255,165,0,0.5);
+    }
+    .nav-cta:hover { transform: scale(1.05); box-shadow: 0 6px 30px rgba(255,165,0,0.8); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative; z-index: 1;
+      background: linear-gradient(to bottom, rgba(13,5,0,0.55) 0%, rgba(13,5,0,0.85) 60%, rgba(13,5,0,1) 100%),
+        url('/Users/abbychia/.gemini/antigravity/brain/7b8118d6-706b-4a52-9a7e-3a6d0cccc627/hero_banner_1773222365479.png') center/cover no-repeat;
+    }
+
+    /* ── PHOTO SHOWCASE ── */
+    .photo-showcase {
+      max-width: 1100px; margin: 0 auto 60px;
+      display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; border-radius: 24px; overflow: hidden;
+    }
+    .photo-main img { width: 100%; height: 400px; object-fit: cover; display: block; }
+    .photo-side { display: flex; flex-direction: column; gap: 16px; }
+    .photo-side img { width: 100%; height: 192px; object-fit: cover; display: block; border-radius: 12px; }
+    @media(max-width:700px) { .photo-showcase { grid-template-columns: 1fr; } .photo-side { flex-direction: row; } .photo-side img { height: 140px; flex:1; } }
+
+    /* ── TESTI PHOTO ── */
+    .testi-photo {
+      width: 60px; height: 60px; border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--gold); flex-shrink: 0;
+    }
+    .testi-photo.purple-border { border-color: #C39BD3; }
+    .win-badge {
+      display: inline-block; background: linear-gradient(135deg,#FFD700,#FFA500);
+      color: #1A0A00; font-size: 0.7rem; font-weight: 900; padding: 3px 10px; border-radius: 20px;
+      margin-bottom: 10px; letter-spacing: 1px;
+    }
+    .testi-grid { max-width: 1100px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .hero-badge {
+      background: linear-gradient(135deg, #7B0E0E, #C0392B);
+      border: 2px solid var(--gold);
+      border-radius: 30px;
+      padding: 8px 24px; font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 3px; margin-bottom: 24px;
+      text-transform: uppercase;
+      box-shadow: 0 0 20px rgba(192,57,43,0.6);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100% { box-shadow: 0 0 20px rgba(192,57,43,0.6); } 50% { box-shadow: 0 0 40px rgba(192,57,43,1); } }
+
+    .hero-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(3rem, 10vw, 7rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #FFD700, #FFA500, #FF6B00, #FFD700);
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      animation: shimmer 3s linear infinite;
+      text-shadow: none;
+      line-height: 1.1; margin-bottom: 8px;
+    }
+    @keyframes shimmer { to { background-position: 200% center; } }
+    
+    .hero-subtitle {
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      color: var(--gold); font-weight: 900;
+      margin-bottom: 16px; letter-spacing: 4px;
+      text-shadow: 0 0 30px var(--gold2);
+    }
+    .hero-desc {
+      font-size: 1.1rem; color: rgba(255,248,231,0.75);
+      max-width: 600px; line-height: 1.8; margin-bottom: 40px;
+    }
+
+    /* XP BAR */
+    .xp-section { width: 100%; max-width: 500px; margin-bottom: 40px; }
+    .xp-label { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.85rem; color: var(--gold2); font-weight: 700; }
+    .xp-bar { background: rgba(255,255,255,0.1); border-radius: 20px; height: 12px; overflow: hidden; border: 1px solid rgba(255,215,0,0.3); }
+    .xp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold2), var(--gold));
+      border-radius: 20px;
+      width: 0%; animation: xpFill 2s ease forwards 0.5s;
+      box-shadow: 0 0 10px var(--gold);
+    }
+    @keyframes xpFill { to { width: 78%; } }
+
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #1A0A00; font-weight: 900; padding: 18px 40px;
+      border-radius: 50px; text-decoration: none; font-size: 1.1rem;
+      box-shadow: 0 8px 30px rgba(255,165,0,0.5);
+      transition: all 0.3s; letter-spacing: 1px;
+      position: relative; overflow: hidden;
+    }
+    .btn-primary::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, transparent, rgba(255,255,255,0.3), transparent);
+      transform: translateX(-100%); transition: transform 0.5s;
+    }
+    .btn-primary:hover::after { transform: translateX(100%); }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(255,165,0,0.8); }
+
+    .btn-secondary {
+      border: 2px solid var(--gold); color: var(--gold); font-weight: 900;
+      padding: 18px 40px; border-radius: 50px; text-decoration: none; font-size: 1.1rem;
+      transition: all 0.3s; backdrop-filter: blur(10px);
+    }
+    .btn-secondary:hover { background: rgba(255,215,0,0.15); transform: translateY(-3px); }
+
+    /* ── STATS ── */
+    .stats-bar {
+      background: linear-gradient(135deg, var(--card), var(--card2));
+      border-top: 1px solid rgba(255,215,0,0.2);
+      border-bottom: 1px solid rgba(255,215,0,0.2);
+      padding: 30px 24px; position: relative; z-index: 1;
+    }
+    .stats-inner { max-width: 900px; margin: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .stat-item { text-align: center; }
+    .stat-num { font-size: 2.4rem; font-weight: 900; color: var(--gold); text-shadow: 0 0 20px var(--gold2); }
+    .stat-label { font-size: 0.85rem; color: rgba(255,248,231,0.6); margin-top: 4px; }
+
+    /* ── SECTION TITLES ── */
+    .section { padding: 80px 24px; position: relative; z-index: 1; }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-tag {
+      display: inline-block; background: rgba(255,215,0,0.1);
+      border: 1px solid rgba(255,215,0,0.4); border-radius: 20px;
+      padding: 6px 18px; font-size: 0.8rem; font-weight: 700;
+      color: var(--gold2); letter-spacing: 3px; text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; color: var(--white);
+      text-shadow: 0 0 20px rgba(255,215,0,0.3);
+    }
+    .section-title span { color: var(--gold); }
+
+    /* ── ACHIEVEMENT CARDS ── */
+    .achievements { max-width: 1100px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .ach-card {
+      background: linear-gradient(135deg, var(--card), var(--card2));
+      border: 1px solid rgba(255,215,0,0.2); border-radius: 20px;
+      padding: 32px 24px; text-align: center;
+      transition: all 0.3s; position: relative; overflow: hidden;
+    }
+    .ach-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .ach-card:hover { transform: translateY(-8px); border-color: var(--gold2); box-shadow: 0 20px 60px rgba(255,165,0,0.3); }
+    .ach-icon { font-size: 3rem; margin-bottom: 16px; }
+    .ach-title { font-size: 1.2rem; font-weight: 900; color: var(--gold); margin-bottom: 8px; }
+    .ach-desc { font-size: 0.9rem; color: rgba(255,248,231,0.7); line-height: 1.6; }
+
+    /* ── PACKAGES ── */
+    .packages { max-width: 1100px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+    
+    .pkg-card {
+      background: linear-gradient(160deg, var(--card), var(--card2));
+      border: 2px solid rgba(255,215,0,0.25); border-radius: 24px;
+      padding: 36px 28px; position: relative; overflow: hidden;
+      transition: all 0.4s;
+    }
+    .pkg-card:hover { transform: translateY(-10px); }
+    .pkg-card.popular {
+      border-color: var(--gold);
+      box-shadow: 0 0 40px rgba(255,165,0,0.3), 0 0 80px rgba(255,165,0,0.15);
+    }
+    .pkg-card.legendary {
+      border-color: var(--purple);
+      background: linear-gradient(160deg, #1A0A00, #1A0020);
+      box-shadow: 0 0 40px rgba(155,89,182,0.3);
+    }
+    .pkg-badge {
+      position: absolute; top: -1px; right: 24px;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #1A0A00; font-weight: 900; font-size: 0.75rem;
+      padding: 6px 16px; border-radius: 0 0 12px 12px; letter-spacing: 1px;
+    }
+    .pkg-badge.leg { background: linear-gradient(135deg, var(--purple), #6C3483); color: #fff; }
+    .pkg-level { font-size: 0.8rem; color: var(--gold2); font-weight: 700; letter-spacing: 3px; margin-bottom: 12px; }
+    .pkg-name { font-size: 1.6rem; font-weight: 900; color: var(--white); margin-bottom: 8px; }
+    .pkg-name.gold { color: var(--gold); }
+    .pkg-name.purple { color: #C39BD3; }
+    .pkg-emoji { font-size: 2.5rem; margin-bottom: 16px; display: block; }
+    .pkg-price {
+      font-size: 2.8rem; font-weight: 900; color: var(--gold);
+      text-shadow: 0 0 20px var(--gold2); margin-bottom: 4px;
+    }
+    .pkg-price.purple-price { color: #C39BD3; text-shadow: 0 0 20px rgba(155,89,182,0.8); }
+    .pkg-unit { font-size: 0.85rem; color: rgba(255,248,231,0.5); margin-bottom: 24px; }
+    .pkg-divider { border: none; border-top: 1px solid rgba(255,215,0,0.15); margin: 20px 0; }
+    .pkg-divider.purple { border-top-color: rgba(155,89,182,0.3); }
+    .pkg-features { list-style: none; margin-bottom: 28px; }
+    .pkg-features li {
+      padding: 8px 0; font-size: 0.9rem; color: rgba(255,248,231,0.8);
+      display: flex; align-items: flex-start; gap: 10px; line-height: 1.5;
+    }
+    .pkg-features li::before { content: '✦'; color: var(--gold2); flex-shrink: 0; margin-top: 2px; }
+    .pkg-features li.purple-item::before { color: #C39BD3; }
+
+    /* PROGRESS BAR in card */
+    .pkg-progress { margin-bottom: 20px; }
+    .pkg-progress-label { display: flex; justify-content: space-between; font-size: 0.75rem; color: rgba(255,248,231,0.5); margin-bottom: 6px; }
+    .pkg-progress-bar { background: rgba(255,255,255,0.08); border-radius: 10px; height: 6px; overflow: hidden; }
+    .pkg-progress-fill { height: 100%; border-radius: 10px; animation: widthAnim 1.5s ease forwards; }
+    .fill-bronze { background: linear-gradient(90deg, #CD7F32, #A0522D); width: 0; --target: 40%; }
+    .fill-gold { background: linear-gradient(90deg, var(--gold2), var(--gold)); width: 0; --target: 70%; }
+    .fill-legend { background: linear-gradient(90deg, var(--purple), #C39BD3); width: 0; --target: 100%; }
+    @keyframes widthAnim { to { width: var(--target); } }
+
+    .pkg-btn {
+      display: block; text-align: center; text-decoration: none;
+      padding: 16px; border-radius: 50px; font-weight: 900; font-size: 1rem;
+      transition: all 0.3s; letter-spacing: 1px;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #1A0A00; box-shadow: 0 6px 20px rgba(255,165,0,0.4);
+    }
+    .btn-gold:hover { transform: scale(1.04); box-shadow: 0 8px 30px rgba(255,165,0,0.7); }
+    .btn-outline-gold {
+      border: 2px solid var(--gold2); color: var(--gold2);
+      background: rgba(255,165,0,0.05);
+    }
+    .btn-outline-gold:hover { background: rgba(255,165,0,0.15); transform: scale(1.04); }
+    .btn-purple {
+      background: linear-gradient(135deg, var(--purple), #8E44AD);
+      color: #fff; box-shadow: 0 6px 20px rgba(155,89,182,0.4);
+    }
+    .btn-purple:hover { transform: scale(1.04); box-shadow: 0 8px 30px rgba(155,89,182,0.7); }
+
+    /* ── HOW IT WORKS ── */
+    .how-grid { max-width: 900px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; }
+    .how-step { text-align: center; position: relative; }
+    .how-step:not(:last-child)::after {
+      content: '→'; position: absolute; top: 30px; right: -16px;
+      color: var(--gold2); font-size: 1.5rem; opacity: 0.4;
+    }
+    .how-num {
+      width: 65px; height: 65px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--darkred), var(--red));
+      border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; font-weight: 900; color: var(--gold);
+      margin: 0 auto 16px;
+      box-shadow: 0 0 20px rgba(192,57,43,0.5);
+    }
+    .how-title { font-weight: 900; color: var(--gold); margin-bottom: 8px; }
+    .how-desc { font-size: 0.85rem; color: rgba(255,248,231,0.6); line-height: 1.6; }
+
+    /* ── TESTIMONIALS ── */
+    .testi-grid { max-width: 1000px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .testi-card {
+      background: linear-gradient(135deg, var(--card), var(--card2));
+      border: 1px solid rgba(255,215,0,0.15); border-radius: 20px; padding: 28px;
+      transition: all 0.3s;
+    }
+    .testi-card:hover { border-color: rgba(255,215,0,0.4); transform: translateY(-4px); }
+    .testi-stars { font-size: 1.1rem; margin-bottom: 12px; }
+    .testi-text { font-size: 0.9rem; color: rgba(255,248,231,0.8); line-height: 1.7; margin-bottom: 16px; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold2), var(--gold));
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+      border: 2px solid var(--gold);
+    }
+    .testi-name { font-weight: 900; color: var(--gold); font-size: 0.95rem; }
+    .testi-loc { font-size: 0.78rem; color: rgba(255,248,231,0.5); }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+      text-align: center; padding: 80px 24px;
+      background: linear-gradient(135deg, rgba(192,57,43,0.15), rgba(255,165,0,0.1));
+      border-top: 1px solid rgba(255,215,0,0.2);
+      border-bottom: 1px solid rgba(255,215,0,0.2);
+      position: relative; z-index: 1;
+    }
+    .cta-section h2 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; color: var(--white); margin-bottom: 16px; }
+    .cta-section h2 span { color: var(--gold); }
+    .cta-section p { font-size: 1.1rem; color: rgba(255,248,231,0.7); margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+    .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .whatsapp-btn {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #fff; font-weight: 900; padding: 20px 48px;
+      border-radius: 50px; text-decoration: none; font-size: 1.2rem;
+      box-shadow: 0 8px 30px rgba(37,211,102,0.4); transition: all 0.3s;
+      letter-spacing: 1px;
+    }
+    .whatsapp-btn:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(37,211,102,0.7); }
+    .phone-btn {
+      border: 2px solid var(--gold2); color: var(--gold2);
+      padding: 20px 40px; border-radius: 50px; text-decoration: none;
+      font-weight: 900; font-size: 1.1rem; transition: all 0.3s;
+    }
+    .phone-btn:hover { background: rgba(255,165,0,0.15); transform: translateY(-4px); }
+
+    /* ── FLOATING BUTTON ── */
+    .float-wa {
+      position: fixed; bottom: 28px; right: 28px; z-index: 200;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #fff; width: 65px; height: 65px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; text-decoration: none;
+      box-shadow: 0 6px 25px rgba(37,211,102,0.6);
+      animation: floatWa 1.5s ease-in-out infinite;
+    }
+    @keyframes floatWa { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 40px 24px;
+      border-top: 1px solid rgba(255,215,0,0.1);
+      color: rgba(255,248,231,0.4); font-size: 0.85rem;
+      position: relative; z-index: 1;
+    }
+    footer span { color: var(--gold2); }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .fade-in {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── FIRE ANIMATION ── */
+    .fire-emoji { display: inline-block; animation: fireShake 0.5s ease-in-out infinite alternate; }
+    @keyframes fireShake { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+
+    /* ── LEVEL BADGE ── */
+    .level-ring {
+      position: absolute; top: -12px; left: 24px;
+      background: linear-gradient(135deg, #CD7F32, #A0522D);
+      border: 2px solid var(--gold); border-radius: 20px;
+      padding: 4px 12px; font-size: 0.7rem; font-weight: 900;
+      color: var(--white); letter-spacing: 2px;
+    }
+    .level-ring.gold-ring { background: linear-gradient(135deg, var(--gold2), var(--gold)); color: #1A0A00; }
+    .level-ring.legend-ring { background: linear-gradient(135deg, var(--purple), #8E44AD); border-color: #C39BD3; }
+
+    @media (max-width: 600px) {
+      .stats-inner { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .stat-num { font-size: 1.6rem; }
+      .how-step::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating Particles -->
+<div class="particles" id="particles"></div>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/60172331314?text=你好！我想了解Ong来了的配套" class="float-wa" id="floatWa" title="WhatsApp我们">💬</a>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🏮 Ong来了</div>
+  <a href="https://wa.me/60172331314?text=你好！我想了解Ong来了的配套" class="nav-cta" id="navCta">立即咨询 →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🎴 马来西亚顶级神料店 · Level Up Your Fortune</div>
+  <h1 class="hero-title">Ong来了</h1>
+  <div class="hero-subtitle">⚡ 神料加持 · 运气爆棚 ⚡</div>
+  <p class="hero-desc">
+    不只是神料，是你人生的 <strong style="color:var(--gold)">buff 系统</strong>。<br/>
+    配对你的节气、选对你的配套，让神明力量直接 unlock 你的好运气 🔥
+  </p>
+
+  <div class="xp-section">
+    <div class="xp-label">
+      <span>🏆 顾客好评度 XP</span>
+      <span>Level 8 | 78%</span>
+    </div>
+    <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+  </div>
+
+  <div class="hero-btns">
+    <a href="https://wa.me/60172331314?text=你好！我想了解Ong来了的配套" class="btn-primary" id="heroPrimary">🎯 立即解锁配套</a>
+    <a href="#packages" class="btn-secondary" id="heroSecondary">查看全部配套 ↓</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num" id="cnt1">0</div>
+      <div class="stat-label">满意顾客 👑</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="cnt2">0</div>
+      <div class="stat-label">神料种类 🏮</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="cnt3">0</div>
+      <div class="stat-label">好评率 ⭐</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<section class="section fade-in">
+  <div class="section-header">
+    <div class="section-tag">🎮 为什么选择我们</div>
+    <h2 class="section-title">解锁 <span>4大神级</span> 优势</h2>
+  </div>
+
+  <!-- PHOTO SHOWCASE -->
+  <div class="photo-showcase fade-in">
+    <div class="photo-main" style="border-radius:16px;overflow:hidden">
+      <img src="/Users/abbychia/.gemini/antigravity/brain/7b8118d6-706b-4a52-9a7e-3a6d0cccc627/store_interior_1773222475341.png" alt="Ong来了 神料店" />
+    </div>
+    <div class="photo-side">
+      <img src="/Users/abbychia/.gemini/antigravity/brain/7b8118d6-706b-4a52-9a7e-3a6d0cccc627/package_products_1773222398494.png" alt="神料配套" />
+      <img src="/Users/abbychia/.gemini/antigravity/brain/7b8118d6-706b-4a52-9a7e-3a6d0cccc627/hero_banner_1773222365479.png" alt="香烛神料" />
+    </div>
+  </div>
+
+  <div class="achievements">
+    <div class="ach-card fade-in">
+      <div class="ach-icon">🔮</div>
+      <div class="ach-title">正宗神料来源</div>
+      <div class="ach-desc">直接与庙宇及老字号合作，每一件神料都经过把关。你的诚意，神明会收到 ✨</div>
+    </div>
+    <div class="ach-card fade-in">
+      <div class="ach-icon">📦</div>
+      <div class="ach-title">配套一站到位</div>
+      <div class="ach-desc">从香烛到供品，全部打包好交到你手。省时省力，focus 在最重要的事上。</div>
+    </div>
+    <div class="ach-card fade-in">
+      <div class="ach-icon">🚀</div>
+      <div class="ach-title">闪电送达全马</div>
+      <div class="ach-desc">Klang Valley 当日到，全马也快寄。节日前订购，绝对准时到 🇲🇾</div>
+    </div>
+    <div class="ach-card fade-in">
+      <div class="ach-icon">🧧</div>
+      <div class="ach-title">1 对 1 神料顾问</div>
+      <div class="ach-desc">不懂拜什么？直接 WhatsApp 我们，免费帮你配搭最适合的配套，零压力开运！</div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="section" id="packages">
+  <div class="section-header fade-in">
+    <div class="section-tag">🎁 配套选择</div>
+    <h2 class="section-title">选择你的 <span>开运配套</span></h2>
+    <p style="color:rgba(255,248,231,0.6); margin-top:12px; font-size:0.95rem;">直接联系 <span style="color:var(--gold);font-weight:900;">017-233 1314</span> 了解详情 📱</p>
+  </div>
+  <div class="packages">
+
+    <!-- BRONZE PACK -->
+    <div class="pkg-card fade-in">
+      <div class="level-ring">LV.1 STARTER</div>
+      <br/>
+      <span class="pkg-emoji">🪔</span>
+      <div class="pkg-level">BRONZE · 基础开运</div>
+      <div class="pkg-name">拜神入门包</div>
+      <div class="pkg-price">RM 38</div>
+      <div class="pkg-unit">单次配套 · 适合初学者</div>
+      <div class="pkg-progress">
+        <div class="pkg-progress-label"><span>人气指数</span><span>40%</span></div>
+        <div class="pkg-progress-bar"><div class="pkg-progress-fill fill-bronze"></div></div>
+      </div>
+      <hr class="pkg-divider" />
+      <ul class="pkg-features">
+        <li>香烛一套（大香 + 小香）</li>
+        <li>元宝金纸基础款</li>
+        <li>红蜡烛一对</li>
+        <li>水果供品推荐清单</li>
+        <li>基础拜神步骤指南 📖</li>
+      </ul>
+      <a href="https://wa.me/60172331314?text=你好！我想了解【拜神入门包 RM38】" class="pkg-btn btn-outline-gold" id="pkg1Btn">💬 WhatsApp 咨询</a>
+    </div>
+
+    <!-- GOLD PACK -->
+    <div class="pkg-card popular fade-in">
+      <div class="pkg-badge">⭐ 最受欢迎</div>
+      <div class="level-ring gold-ring">LV.2 POPULAR</div>
+      <br/>
+      <span class="pkg-emoji">🏆</span>
+      <div class="pkg-level">GOLD · 全面开运</div>
+      <div class="pkg-name gold">旺运升级包</div>
+      <div class="pkg-price">RM 88</div>
+      <div class="pkg-unit">完整配套 · 最多人选</div>
+      <div class="pkg-progress">
+        <div class="pkg-progress-label"><span>人气指数</span><span>70%</span></div>
+        <div class="pkg-progress-bar"><div class="pkg-progress-fill fill-gold"></div></div>
+      </div>
+      <hr class="pkg-divider" />
+      <ul class="pkg-features">
+        <li>豪华香烛全套（粗香 + 盘香）</li>
+        <li>金银元宝纸钱豪华款</li>
+        <li>红蜡烛 + 开运蜡烛一对</li>
+        <li>鲜花供品一束</li>
+        <li>开运小物件（招财符/平安符）</li>
+        <li>语音顾问服务 🎙️</li>
+        <li>吉日查询服务</li>
+      </ul>
+      <a href="https://wa.me/60172331314?text=你好！我想了解【旺运升级包 RM88】" class="pkg-btn btn-gold" id="pkg2Btn">🔥 立即解锁</a>
+    </div>
+
+    <!-- LEGENDARY PACK -->
+    <div class="pkg-card legendary fade-in">
+      <div class="pkg-badge leg">👑 传说级别</div>
+      <div class="level-ring legend-ring">LV.3 LEGEND</div>
+      <br/>
+      <span class="pkg-emoji">🐉</span>
+      <div class="pkg-level">LEGENDARY · 终极开运</div>
+      <div class="pkg-name purple">龙虎传说包</div>
+      <div class="pkg-price purple-price">RM 188</div>
+      <div class="pkg-unit">终极配套 · 全年护体</div>
+      <div class="pkg-progress">
+        <div class="pkg-progress-label"><span>人气指数</span><span>100%</span></div>
+        <div class="pkg-progress-bar"><div class="pkg-progress-fill fill-legend"></div></div>
+      </div>
+      <hr class="pkg-divider purple" />
+      <ul class="pkg-features">
+        <li class="purple-item">顶级香烛全套（越南沉香）🌿</li>
+        <li class="purple-item">传统豪华金纸全套</li>
+        <li class="purple-item">红蜡烛 + 龙凤蜡烛特供</li>
+        <li class="purple-item">12色鲜花 + 5果供品</li>
+        <li class="purple-item">开运符咒 + 招财袋</li>
+        <li class="purple-item">1对1 30分钟专业咨询 🧧</li>
+        <li class="purple-item">全年神明节日日历</li>
+        <li class="purple-item">免费送货（Klang Valley）🚗</li>
+      </ul>
+      <a href="https://wa.me/60172331314?text=你好！我想了解【龙虎传说包 RM188】" class="pkg-btn btn-purple" id="pkg3Btn">👑 解锁传说配套</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" style="background: linear-gradient(135deg, rgba(26,10,0,0.8), rgba(42,18,0,0.5));">
+  <div class="section-header fade-in">
+    <div class="section-tag">🗺️ 怎么进行</div>
+    <h2 class="section-title">4步骤 <span>轻松下单</span></h2>
+  </div>
+  <div class="how-grid fade-in">
+    <div class="how-step">
+      <div class="how-num">1</div>
+      <div class="how-title">选配套</div>
+      <div class="how-desc">浏览我们的开运配套，选择最适合你的那一款</div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">2</div>
+      <div class="how-title">联系我们</div>
+      <div class="how-desc">WhatsApp <strong style="color:var(--gold)">017-233 1314</strong> 告诉我们你选的配套</div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">3</div>
+      <div class="how-title">付款确认</div>
+      <div class="how-desc">转账后发送收据，我们立即为你备货打包</div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">4</div>
+      <div class="how-title">收货开拜</div>
+      <div class="how-desc">收到神料，按照指南拜神，接收满满的 ONG 气场！🏮</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section fade-in">
+  <div class="section-header">
+    <div class="section-tag">🎰 真实案例 · 4D 中奖故事</div>
+    <h2 class="section-title">他们用了 <span>Ong来了</span>，然后…</h2>
+    <p style="color:rgba(255,248,231,0.55);margin-top:12px;font-size:0.95rem;">这不是巧合，这是神明加持的力量 ✨</p>
+  </div>
+  <div class="testi-grid">
+
+    <!-- REVIEW 1 -->
+    <div class="testi-card fade-in">
+      <div class="win-badge">🎰 4D 中奖 · RM 3,500</div>
+      <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+      <div class="testi-text">"老实说我买神料只是想拜拜，没想到买了龙虎传说包之后第三天我就去买了 4D，号码是顾问建议配合节气的数字。结果真的中了 RM3,500！我当场叫出声来，老婆以为我出事了哈哈。现在每个月都来报到了！"</div>
+      <div class="testi-author">
+        <img src="/Users/abbychia/.gemini/antigravity/brain/7b8118d6-706b-4a52-9a7e-3a6d0cccc627/review_man_winner_1773222441345.png" alt="陈汉强" class="testi-photo" />
+        <div>
+          <div class="testi-name">陈汉强</div>
+          <div class="testi-loc">雪兰莪 · 承包商 · 龙虎传说包用户</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REVIEW 2 -->
+    <div class="testi-card fade-in">
+      <div class="win-badge">🎰 4D 中奖 · RM 1,500</div>
+      <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+      <div class="testi-text">"我妈妈介绍我来买旺运升级包，拜完神之后我完全没想到自己那星期买彩票会中。收到 Touch 'n Go 成功通知的那一刻真的傻了！东西品质超好，香烛香味很正宗，完全不一样的感觉。强烈推荐！"</div>
+      <div class="testi-author">
+        <img src="/Users/abbychia/.gemini/antigravity/brain/7b8118d6-706b-4a52-9a7e-3a6d0cccc627/review_woman_winner_1773222457791.png" alt="林诗慧" class="testi-photo" />
+        <div>
+          <div class="testi-name">林诗慧</div>
+          <div class="testi-loc">吉隆坡 · 自由工作者 · 旺运升级包用户</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REVIEW 3 -->
+    <div class="testi-card fade-in">
+      <div class="win-badge">🎰 连续 2 期中奖</div>
+      <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+      <div class="testi-text">"用了入门包拜神之后，我连续两期都有中彩票！虽然不是大奖，但感觉真的不一样，整个人状态也变好了，生意谈判也顺很多。老板服务非常 pro，问什么都耐心解答，价格又实惠，Ong来了就是我的开运秘密武器！"</div>
+      <div class="testi-author">
+        <img src="/Users/abbychia/.gemini/antigravity/brain/7b8118d6-706b-4a52-9a7e-3a6d0cccc627/winner_photo_1773222382218.png" alt="黄玉凤" class="testi-photo" />
+        <div>
+          <div class="testi-name">黄玉凤</div>
+          <div class="testi-loc">槟城 · 退休教师 · 拜神入门包用户</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section fade-in">
+  <h2>你的好运 <span>等你来 Unlock</span> 🔥</h2>
+  <p>
+    别让机会偷偷溜走。现在就和我们联系，<br/>让专业顾问帮你选出最适合你的开运配套。<br/>
+    <strong style="color:var(--gold)">咨询完全免费 · 即刻回复 · 全马送货 ✨</strong>
+  </p>
+  <div class="cta-btns">
+    <a href="https://wa.me/60172331314?text=你好！我想了解Ong来了的配套，请问有什么推荐？" class="whatsapp-btn" id="ctaWa">
+      💬 WhatsApp 017-233 1314
+    </a>
+    <a href="tel:+60172331314" class="phone-btn" id="ctaPhone">📞 直接拨打</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>🏮 <span>Ong来了</span> · 马来西亚神料店</p>
+  <p style="margin-top:8px">📞 <span>017-233 1314</span> &nbsp;|&nbsp; 全马服务 🇲🇾</p>
+  <p style="margin-top:12px; font-size:0.75rem;">© 2025 Ong来了. All Rights Reserved. 万事皆可Ong ✨</p>
+</footer>
+
+<script>
+  // ── PARTICLES ──
+  const particleEmojis = ['🏮','✨','🧧','🌺','⭐','🔮','🎴','🐉','💫','🌸','🎋','🪔'];
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.textContent = particleEmojis[Math.floor(Math.random() * particleEmojis.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDelay = Math.random() * 8 + 's';
+    p.style.animationDuration = (6 + Math.random() * 6) + 's';
+    p.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+    container.appendChild(p);
+  }
+
+  // ── COUNTER ANIMATION ──
+  function animateCount(el, target, suffix = '') {
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.floor(current) + suffix;
+      if (current >= target) clearInterval(timer);
+    }, 25);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        if (entry.target.id === 'cnt1') animateCount(entry.target, 500, '+');
+        if (entry.target.id === 'cnt2') animateCount(entry.target, 80, '+');
+        if (entry.target.id === 'cnt3') animateCount(entry.target, 99, '%');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  ['cnt1','cnt2','cnt3'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
+
+  // ── SCROLL FADE IN ──
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  fadeEls.forEach(el => fadeObserver.observe(el));
+
+  // ── SMOOTH SCROLL ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  // ── PROGRESS BAR ANIMATION ON SCROLL ──
+  const fills = document.querySelectorAll('.pkg-progress-fill');
+  const fillObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = getComputedStyle(el).getPropertyValue('--target').trim();
+        el.style.width = target;
+      }
+    });
+  }, { threshold: 0.3 });
+  fills.forEach(f => fillObs.observe(f));
+</script>
+</body>
+</html>
